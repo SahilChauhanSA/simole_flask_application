@@ -1,0 +1,63 @@
+body {
+    background: #f6f7fb;
+    font-family: "Poppins", sans-serif;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    font-size: 38px;
+    color: #333;
+}
+
+.filter-box {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.filter-box button {
+    background: #ff5e00;
+    border: none;
+    padding: 10px 16px;
+    color: #fff;
+    margin: 6px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.filter-box button:hover {
+    background: #e14e00;
+}
+
+.filter-box input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    width: 200px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    width: 320px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+    color: #ff5e00;
+}

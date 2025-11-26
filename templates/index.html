@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Internship Listings</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <h1 class="header"> Internship Opportunities</h1>
+
+    <div class="filter-box">
+
+        <h3>Filter by Location:</h3>
+        <button onclick="filterLocation('Remote')">Remote</button>
+        <button onclick="filterLocation('Ahmedabad')">Ahmedabad</button>
+        <button onclick="filterLocation('Mumbai')">Mumbai</button>
+        <button onclick="loadInternships()">Reset</button>
+
+        <hr>
+
+        <h3>Filter by Title:</h3>
+        <input type="text" id="titleInput" placeholder="e.g., Developer">
+        <button onclick="filterTitle()">Search</button>
+
+    </div>
+
+    <div class="container" id="internship-list"></div>
+
+    <script>
+        // Load default internships
+        function loadInternships() {
+            fetch("/api/internships")
+                .then(res => res.json())
+                .then(displayInternships);
+        }
+
+        // Filter location
+        function filterLocation(loc) {
+            fetch("/api/internships?location=" + loc)
+                .then(res => res.json())
+                .then(displayInternships);
+        }
+
+        // Filter title
+        function filterTitle() {
+            const title = document.getElementById("titleInput").value;
+            fetch("/api/internships?title=" + title)
+                .then(res => res.json())
+                .then(displayInternships);
+        }
+
+        // Display cards
+        function displayInternships(data) {
+            const list = document.getElementById("internship-list");
+            list.innerHTML = "";
+
+            data.forEach(item => {
+                const card = `
+                    <div class="card">
+                        <h2>${item.title}</h2>
+                        <p><strong>Company:</strong> ${item.company}</p>
+                        <p><strong>Location:</strong> ${item.location}</p>
+                        <p><strong>Stipend:</strong> ${item.stipend}</p>
+                        <p><strong>Duration:</strong> ${item.duration}</p>
+                    </div>
+                `;
+                list.innerHTML += card;
+            });
+        }
+
+        loadInternships();
+    </script>
+
+</body>
+</html>
